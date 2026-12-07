@@ -2,7 +2,7 @@
 
 **Date :** 2026-12-07
 **Source :** transcription collée par l'utilisateur. YouTube refuse le conteneur cloud (bot check) et le Skool est inaccessible depuis le cloud.
-**Méthode :** chaque affirmation est confrontée à la doc officielle actuelle (code.claude.com, platform.claude.com), puis à tes projets (JARVIS/HA, Battle Analyser, Eressea, méthode Cowork, infra .126/.134/.178).
+**Méthode :** chaque affirmation est confrontée à la doc officielle actuelle (code.claude.com, platform.claude.com), puis à tes projets (JARVIS/HA, Battle Analyser, Eressea, méthode Cowork, infra .126/.134/.178 — n8n abandonné, retiré du rapport).
 
 ---
 
@@ -16,10 +16,9 @@
 |---|---|---|---|
 | 1 | Alléger tes *userPreferences* (≈5 000 tokens chargés à chaque conversation, mots de passe en clair inclus) | **Élevé** : sécurité, clarté du contexte, tokens fixes | 30 min |
 | 2 | Désactiver les plugins inutiles (finance, data, design) et les 11 MCP en échec | Moyen : contexte de démarrage plus léger, moins de bruit | 10 min |
-| 3 | Basculer les tâches routinières sur Ollama 3090 via n8n (0 quota Claude) | **Élevé** pour les tâches répétitives | 1 à 2 jours |
-| 4 | Statusline avec quota 5 h / 7 j et % de contexte (natif, sans mod) | Moyen : visibilité permanente | 15 min |
-| 5 | Scripts `claude -p --bare --model haiku` pour les routines (pipeline Battle Analyser, checks HA) | Moyen | 1/2 journée |
-| 6 | Filtrer les sorties d'outils (HA, Supabase, SSH) avant qu'elles entrent dans le contexte | Moyen à élevé sur les longues sessions HA | Au fil de l'eau |
+| 3 | Statusline avec quota 5 h / 7 j et % de contexte (natif, sans mod) | Moyen : visibilité permanente | 15 min |
+| 4 | Scripts `claude -p --bare --model haiku` pour les routines (pipeline Battle Analyser, checks HA) | Moyen | 1/2 journée |
+| 5 | Filtrer les sorties d'outils (HA, Supabase, SSH) avant qu'elles entrent dans le contexte | Moyen à élevé sur les longues sessions HA | Au fil de l'eau |
 
 ---
 
@@ -97,10 +96,6 @@ Le calcul ci-dessous suppose Opus 5.5 au tarif API, utilisé comme approximation
 - Correctif `equipment.lua` : tâche courte et ciblée → session dédiée, BRAIN lu en premier, rien d'autre.
 - Les CR (rapports de tour) sont volumineux. Ne jamais les coller entiers : extraire la section utile par script.
 
-### 4.5 Ton atout que la vidéo ignore : Ollama RTX 3090 (.178) + n8n (.134)
-- Toute routine sans besoin de raisonnement de haut niveau peut tourner **à 0 quota Claude** : tri de fichiers, résumés de logs HA, classification, extraction de données CR, rapports quotidiens.
-- **Architecture proposée :** n8n (cron) → Ollama (`qwen2.5-coder:14b` ou `mistral-small3.2:24b`) → résumé court → notification HA ou fichier. Claude n'intervient que sur anomalie, via `claude -p` sur .126.
-- C'est l'équivalent, en mieux, du « petit script qui range le dossier Téléchargements » de la vidéo.
 
 ---
 
@@ -120,7 +115,7 @@ Pas besoin du mod du Skool. La statusline native de Claude Code reçoit en JSON 
 - D'après la vidéo, il contient : (1) le guide d'installation du mod (statusline + keep-warm), (2) le résumé des conseils, (3) des leçons sur son « OS IA » (organisation de fichiers, dashboard skills et connecteurs, compteur d'usage par skill, tests de santé des connecteurs).
 - **Valeur estimée pour toi :**
   - Guide du mod : **faible**. La statusline native couvre l'affichage ; le keep-warm est marginal (§3).
-  - « OS IA » : **moyenne**. Ton système BRAIN + `.claude/` + skills + `/CTX` est déjà de ce niveau. Seule idée réellement nouvelle : le **monitoring de santé des connecteurs** (HA token, n8n API, SSH, Supabase), faisable chez toi en un workflow n8n avec notification HA.
+  - « OS IA » : **moyenne**. Ton système BRAIN + `.claude/` + skills + `/CTX` est déjà de ce niveau. Seule idée réellement nouvelle : le **monitoring de santé des connecteurs** (HA token, SSH, Supabase), faisable chez toi avec une automatisation HA ou un script planifié sur .126.
   - Compteur d'usage par skill : **natif** désormais via `/skill-doctor`.
 - **Pour aller plus loin :** colle ici le plan du Classroom et le guide du mod, ou relance depuis Claude Desktop sur ton PC avec l'extension Claude in Chrome dans Brave. J'en extrairai ce qui n'est pas déjà couvert.
 
@@ -132,7 +127,7 @@ Pas besoin du mod du Skool. La statusline native de Claude Code reçoit en JSON 
 2. **Aujourd'hui (10 min)** : désactiver les plugins finance, data et design, et lancer `/skill-doctor` sur .126.
 3. **Cette semaine (15 min)** : statusline avec quota 5 h / 7 j et % de contexte.
 4. **Cette semaine** : discipline de session (un sujet, un modèle, `/CTX` avant pause longue ou nuit, `/compact focus …` en cours de route).
-5. **Ce mois** : workflows n8n + Ollama pour les routines, `claude -p --bare --model claude-haiku-5-5` pour les cas qui exigent Claude, et monitoring de santé des connecteurs.
+5. **Ce mois** : scripts `claude -p --bare --model claude-haiku-5-5` pour les routines, et monitoring de santé des connecteurs.
 6. **Optionnel** : mod keep-warm, uniquement si tu constates souvent des reprises de grosses sessions après 1 à 2 h de pause.
 
 ---
